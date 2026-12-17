@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyymc's Lab — Official Links</title>
+
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Body), Space Mono (Tech-Editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['Syne', 'system-ui', 'sans-serif'],
+            mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       2. PRELOADER 6 DETIK SINEMATIK BLUR-IN ("Kyymc's") + GRADIENT & FADE-OUT
+       ========================================================================= */
+    #kyymc-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--accent-1) 20%, transparent), transparent 46%),
+        radial-gradient(circle at 82% 28%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 48%),
+        radial-gradient(circle at 50% 82%, color-mix(in srgb, var(--accent-3) 18%, transparent), transparent 52%),
+        linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 45%, #FFE4E6 100%);
+      background-size: 200% 200%;
+      opacity: 1;
+      filter: blur(0px);
+      transform: scale(1);
+      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+      animation:
+        preloaderCinematicBg 12s ease-in-out infinite alternate,
+        preloaderFallbackHide 0.8s ease 6.2s forwards;
+      pointer-events: auto;
+    }
+
+    html.dark #kyymc-preloader {
+      background:
+        radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--accent-1) 24%, transparent), transparent 46%),
+        radial-gradient(circle at 82% 28%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 48%),
+        radial-gradient(circle at 50% 82%, color-mix(in srgb, var(--accent-3) 20%, transparent), transparent 52%),
+        linear-gradient(135deg, #0D0B14 0%, #09090D 50%, #140D12 100%);
+      background-size: 200% 200%;
+    }
+
+    #kyymc-preloader::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      z-index: 0;
+      pointer-events: none;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        color-mix(in srgb, var(--accent-1) 14%, transparent),
+        transparent 28%,
+        color-mix(in srgb, var(--accent-2) 14%, transparent) 52%,
+        transparent 76%,
+        color-mix(in srgb, var(--accent-3) 14%, transparent) 100%
+      );
+      filter: blur(72px);
+      opacity: 0.72;
+      animation: preloaderAuroraDrift 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes preloaderCinematicBg {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 20% 100%;
+      }
+    }
+
+    @keyframes preloaderAuroraDrift {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        transform: rotate(12deg) scale(1.08);
+      }
+      100% {
+        transform: rotate(-10deg) scale(1.03);
+      }
+    }
+
+    #kyymc-preloader.fade-out {
+      opacity: 0;
+      filter: blur(12px);
+      transform: scale(0.98);
+      pointer-events: none;
+    }
+
+    @keyframes preloaderFallbackHide {
+      to {
+        opacity: 0;
+        filter: blur(12px);
+        transform: scale(0.98);
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    .preloader-title {
+      position: relative;
+      z-index: 2;
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 11vw, 4.2rem);
+      letter-spacing: 0.35em;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: blur(20px);
+      opacity: 0;
+      transform: scale(1.06);
+      animation: cinematicBlurIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+      user-select: none;
+    }
+
+    @keyframes cinematicBlurIn {
+      0% {
+        opacity: 0;
+        filter: blur(20px);
+        letter-spacing: 0.35em;
+        transform: scale(1.06);
+      }
+      65% {
+        opacity: 1;
+        filter: blur(2px);
+        letter-spacing: 0.06em;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        letter-spacing: 0.03em;
+        transform: scale(1);
+      }
+    }
+
+    .preloader-progress {
+      position: relative;
+      z-index: 2;
+      margin-top: 1.5rem;
+      width: min(220px, 68vw);
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(128, 128, 128, 0.18);
+      overflow: hidden;
+    }
+
+    .preloader-progress-bar {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 12px var(--accent-glow);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: preloaderFill 6s linear forwards;
+    }
+
+    @keyframes preloaderFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Single Soft Falling Light Beam inside Preloader */
+    .preloader-sweep-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .preloader-falling-light {
+      position: absolute;
+      top: -12vh;
+      right: -18vw;
+      width: clamp(180px, 38vw, 320px);
+      height: 2px;
+      border-radius: 9999px;
+      pointer-events: none;
+      /* Mode Terang: putih lembut + sedikit tint halus menyatu dengan background */
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.55) 18%,
+        rgba(255, 255, 255, 0.16) 52%,
+        transparent 100%
+      );
+      box-shadow: 0 0 14px 2px rgba(255, 255, 255, 0.55);
+      filter: blur(0.6px);
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(-35deg);
+      animation: fallingLightOnce 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s 1 forwards;
+      will-change: transform, opacity;
+    }
+
+    .preloader-falling-light::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 12px 4px rgba(255, 255, 255, 0.65);
+    }
+
+    html.dark .preloader-falling-light {
+      /* Mode Gelap: cahaya putih tipis elegan menyatu dengan background gelap */
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.32) 22%,
+        rgba(255, 255, 255, 0.08) 56%,
+        transparent 100%
+      );
+      box-shadow: 0 0 16px 2px rgba(255, 255, 255, 0.24);
+    }
+
+    html.dark .preloader-falling-light::before {
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.38);
+    }
+
+    @keyframes fallingLightOnce {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-35deg);
+      }
+      12% {
+        opacity: 0.78;
+      }
+      72% {
+        opacity: 0.58;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-128vw, 92vh, 0) rotate(-35deg);
+      }
+    }
+
+    /* =========================================================================
+       3. THEME BLUR OVERLAY (Safe, never blocks clicks)
+       ========================================================================= */
+    :root {
+      /* Default Accent: Crimson Red */
+      --accent: #FF3B30;
+      --accent-1: #FF3B30;
+      --accent-2: #E11D48;
+      --accent-3: #FF6B4A;
+      --accent-gradient: linear-gradient(125deg, var(--accent-1) 0%, var(--accent-2) 52%, var(--accent-3) 100%);
+      --accent-glow: rgba(255, 59, 48, 0.28);
+
+      /* Text Scale controlled by Setting -> Ukuran Teks */
+      --text-scale: 1.12;
+
+      /* Light Mode Surface Tokens */
+      --bg-page: linear-gradient(155deg, #EEF2FF 0%, #F8FAFC 48%, #FFE4E6 100%);
+      --bg-frame: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.96) 100%);
+      --frame-border: rgba(15, 23, 42, 0.10);
+      --frame-shadow: 0 28px 70px -22px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+      --card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.92) 100%);
+      --card-border: rgba(15, 23, 42, 0.10);
+      --card-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.14);
+      --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+      --text-primary: #09090B;
+      --text-secondary: #3F3F46;
+      --text-muted: #71717A;
+      --grid-color: rgba(15, 23, 42, 0.045);
+      --divider-color: rgba(15, 23, 42, 0.09);
+
+      --icon-mono-bg: rgba(15, 23, 42, 0.07);
+      --icon-mono-fg: #18181B;
+      --watermark-color: #09090B;
+      --watermark-opacity: 0.09;
+
+      --surface-pill: rgba(255, 255, 255, 0.85);
+      --surface-pill-border: rgba(15, 23, 42, 0.10);
+      --switch-off: rgba(148, 163, 184, 0.45);
+
+      --dock-bg: rgba(255, 255, 255, 0.78);
+      --dock-border: rgba(15, 23, 42, 0.12);
+      --dock-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.24), inset 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      /* Dark Mode Surface Tokens */
+      --bg-page: radial-gradient(circle at 50% 0%, #1C1318 0%, #0A0A0D 58%, #060608 100%);
+      --bg-frame: linear-gradient(180deg, rgba(20, 20, 26, 0.94) 0%, rgba(12, 12, 16, 0.97) 100%);
+      --frame-border: rgba(255, 255, 255, 0.09);
+      --frame-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+      --card-bg: linear-gradient(160deg, rgba(30, 30, 38, 0.92) 0%, rgba(18, 18, 24, 0.95) 100%);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --card-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+      --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+      --text-primary: #FAFAFA;
+      --text-secondary: #D4D4D8;
+      --text-muted: #A1A1AA;
+      --grid-color: rgba(255, 255, 255, 0.032);
+      --divider-color: rgba(255, 255, 255, 0.09);
+
+      --icon-mono-bg: rgba(255, 255, 255, 0.09);
+      --icon-mono-fg: #FAFAFA;
+      --watermark-color: #FFFFFF;
+      --watermark-opacity: 0.08;
+
+      --surface-pill: rgba(255, 255, 255, 0.06);
+      --surface-pill-border: rgba(255, 255, 255, 0.11);
+      --switch-off: rgba(63, 63, 70, 0.85);
+
+      --dock-bg: rgba(34, 30, 48, 0.76);
+      --dock-border: rgba(255, 255, 255, 0.14);
+      --dock-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.82), inset 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 16 Curated Accent Gradients */
+    html[data-accent="crimson"] { --accent: #FF3B30; --accent-1: #FF3B30; --accent-2: #E11D48; --accent-3: #FF6B4A; --accent-glow: rgba(255, 59, 48, 0.30); }
+    html[data-accent="cyan"]    { --accent: #06B6D4; --accent-1: #38BDF8; --accent-2: #0284C7; --accent-3: #06B6D4; --accent-glow: rgba(6, 182, 212, 0.30); }
+    html[data-accent="violet"]  { --accent: #8B5CF6; --accent-1: #A78BFA; --accent-2: #7C3AED; --accent-3: #6366F1; --accent-glow: rgba(139, 92, 246, 0.32); }
+    html[data-accent="emerald"] { --accent: #10B981; --accent-1: #34D399; --accent-2: #059669; --accent-3: #10B981; --accent-glow: rgba(16, 185, 129, 0.30); }
+    html[data-accent="amber"]   { --accent: #F97316; --accent-1: #FBBF24; --accent-2: #EA580C; --accent-3: #F97316; --accent-glow: rgba(249, 115, 22, 0.30); }
+    html[data-accent="cobalt"]  { --accent: #2563EB; --accent-1: #60A5FA; --accent-2: #1D4ED8; --accent-3: #3B82F6; --accent-glow: rgba(37, 99, 235, 0.32); }
+    html[data-accent="rose"]    { --accent: #EC4899; --accent-1: #F472B6; --accent-2: #DB2777; --accent-3: #E11D48; --accent-glow: rgba(236, 72, 153, 0.30); }
+    html[data-accent="lime"]    { --accent: #84CC16; --accent-1: #A3E635; --accent-2: #0D9488; --accent-3: #14B8A6; --accent-glow: rgba(132, 204, 22, 0.30); }
+    html[data-accent="gold"]    { --accent: #EAB308; --accent-1: #FDE047; --accent-2: #CA8A04; --accent-3: #F59E0B; --accent-glow: rgba(234, 179, 8, 0.30); }
+    html[data-accent="coral"]   { --accent: #FB7185; --accent-1: #FDA4AF; --accent-2: #F43F5E; --accent-3: #FB923C; --accent-glow: rgba(251, 113, 133, 0.30); }
+    html[data-accent="aqua"]    { --accent: #2DD4BF; --accent-1: #5EEAD4; --accent-2: #0D9488; --accent-3: #22D3EE; --accent-glow: rgba(45, 212, 191, 0.30); }
+    html[data-accent="indigo"]  { --accent: #4F46E5; --accent-1: #818CF8; --accent-2: #4338CA; --accent-3: #6366F1; --accent-glow: rgba(79, 70, 229, 0.32); }
+    html[data-accent="magenta"] { --accent: #D946EF; --accent-1: #E879F9; --accent-2: #A21CAF; --accent-3: #EC4899; --accent-glow: rgba(217, 70, 239, 0.30); }
+    html[data-accent="peach"]   { --accent: #FDBA74; --accent-1: #FED7AA; --accent-2: #EA580C; --accent-3: #FB7185; --accent-glow: rgba(253, 186, 116, 0.30); }
+    html[data-accent="mint"]    { --accent: #4ADE80; --accent-1: #86EFAC; --accent-2: #16A34A; --accent-3: #2DD4BF; --accent-glow: rgba(74, 222, 128, 0.30); }
+    html[data-accent="slate"]   { --accent: #64748B; --accent-1: #94A3B8; --accent-2: #475569; --accent-3: #38BDF8; --accent-glow: rgba(100, 116, 139, 0.30); }
+
+    /* Text Size Scaling */
+    html[data-font-size="normal"] { --text-scale: 1; }
+    html[data-font-size="large"]  { --text-scale: 1.12; }
+
+    /* Card Density Scaling */
+    html[data-density="compact"] #cards-container { gap: 1rem; }
+    html[data-density="compact"] .social-card { padding: 1.05rem 1.2rem; min-height: 150px; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: calc(16px * var(--text-scale));
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Dynamic Typography Scale Rules */
+    .t-brand     { font-size: calc(0.8125rem * var(--text-scale)); }
+    .t-heading   { font-size: calc(1.85rem * var(--text-scale)); }
+    .t-about-h2  { font-size: calc(1.5rem * var(--text-scale)); }
+    .t-card-h3   { font-size: calc(1.25rem * var(--text-scale)); }
+    .t-below     { font-size: calc(0.9rem * var(--text-scale)); }
+    .t-body      { font-size: calc(0.875rem * var(--text-scale)); }
+    .t-bio       { font-size: calc(0.875rem * var(--text-scale)); }
+    .t-tagline   { font-size: calc(0.8125rem * var(--text-scale)); }
+    .t-set-title { font-size: calc(0.875rem * var(--text-scale)); }
+    .t-set-sub   { font-size: calc(0.72rem * var(--text-scale)); }
+    .t-badge     { font-size: calc(0.625rem * var(--text-scale)); }
+    .t-handle    { font-size: calc(0.72rem * var(--text-scale)); }
+    .t-btn       { font-size: calc(0.75rem * var(--text-scale)); }
+    .t-nav       { font-size: calc(0.75rem * var(--text-scale)); }
+
+    /* =========================================================================
+       2. ROTATE 90° FULLSCREEN WRAPPER (Tidur / YouTube Fullscreen)
+       ========================================================================= */
+    #viewport-rotator {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    html[data-orientation="rotate90"],
+    html[data-orientation="rotate90"] body,
+    html.rotate-tidur,
+    html.rotate-tidur body {
+      overflow: hidden;
+      height: 100%;
+    }
+
+    html[data-orientation="rotate90"] #viewport-rotator,
+    html.rotate-tidur #viewport-rotator {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100vh;
+      height: 100vw;
+      min-height: 0;
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center center;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+      z-index: 10;
+      background: var(--bg-page);
+    }
+
+    html[data-orientation="rotate90"] #app-frame,
+    html.rotate-tidur #app-frame {
+      max-width: 720px;
+    }
+
+    /* =========================================================================
+       3. PRELOADER 6 DETIK SINEMATIK BLUR-IN ("Kyymc's") + FADE-OUT & FALLBACK
+       ========================================================================= */
+    #kyymc-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-page);
+      opacity: 1;
+      filter: blur(0px);
+      transform: scale(1);
+      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+      animation: preloaderFallbackHide 0.8s ease 6.2s forwards;
+      pointer-events: auto;
+    }
+
+    #kyymc-preloader.fade-out {
+      opacity: 0;
+      filter: blur(12px);
+      transform: scale(0.98);
+      pointer-events: none;
+    }
+
+    @keyframes preloaderFallbackHide {
+      to {
+        opacity: 0;
+        filter: blur(12px);
+        transform: scale(0.98);
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    .preloader-title {
+      font-family: "Syne", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 11vw, 4.2rem);
+      letter-spacing: 0.35em;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: blur(20px);
+      opacity: 0;
+      transform: scale(1.06);
+      animation: cinematicBlurIn 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+      user-select: none;
+    }
+
+    @keyframes cinematicBlurIn {
+      0% {
+        opacity: 0;
+        filter: blur(20px);
+        letter-spacing: 0.35em;
+        transform: scale(1.06);
+      }
+      65% {
+        opacity: 1;
+        filter: blur(2px);
+        letter-spacing: 0.06em;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        letter-spacing: 0.03em;
+        transform: scale(1);
+      }
+    }
+
+    .preloader-progress {
+      margin-top: 1.5rem;
+      width: 160px;
+      height: 3px;
+      border-radius: 9999px;
+      background: var(--card-border);
+      overflow: hidden;
+    }
+
+    .preloader-progress-bar {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent-gradient);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: preloaderFill 6s linear forwards;
+    }
+
+    @keyframes preloaderFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* =========================================================================
+       3. THEME BLUR OVERLAY (Safe, never blocks clicks)
+       ========================================================================= */
+    #theme-blur-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      pointer-events: none !important;
+      opacity: 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.06);
+      transition: opacity 0.22s ease;
+    }
+    html.dark #theme-blur-overlay {
+      background: rgba(0, 0, 0, 0.16);
+    }
+    #theme-blur-overlay.active {
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       5. LETTER WAVE ANIMATION ("Semua Platform KYYMC")
+       ========================================================================= */
+    #hero-title .lw-word {
+      display: inline-block;
+      white-space: nowrap;
+      margin-right: 0.24em;
+    }
+    #hero-title .lw-word:last-child {
+      margin-right: 0;
+    }
+    #hero-title .lw-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(22px) rotate(4deg);
+      filter: blur(4px);
+    }
+    #hero-title.play-wave .lw-char {
+      animation: letterWaveIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) forwards;
+    }
+
+    @keyframes letterWaveIn {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) rotate(4deg);
+        filter: blur(4px);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-4px) rotate(-1deg);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+        filter: blur(0px);
+      }
+    }
+
+    /* =========================================================================
+       6. LAYOUT, CARDS, MONOCHROME WATERMARK FADE & SLIDING PILL TOGGLE DOCK
+       ========================================================================= */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(-50%, 0px) scale(1); }
+      50% { transform: translate(-44%, 20px) scale(1.06); }
+    }
+    .ambient-orb {
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+
+    #app-frame {
+      background: var(--bg-frame);
+      border: 1px solid var(--frame-border);
+      box-shadow: var(--frame-shadow);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, max-width 0.35s ease;
+    }
+
+    .text-t-primary   { color: var(--text-primary); }
+    .text-t-secondary { color: var(--text-secondary); }
+    .text-t-muted     { color: var(--text-muted); }
+    .border-t-divider { border-color: var(--divider-color); }
+
+    .pill-surface {
+      background: var(--surface-pill);
+      border: 1px solid var(--surface-pill-border);
+    }
+
+    .social-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow), var(--card-highlight);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.35s ease;
+    }
+    .social-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--card-wash, transparent);
+      pointer-events: none;
+    }
+    .social-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--card-top-bar, var(--accent-gradient));
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .social-card:hover {
+      border-color: var(--card-hover-border, var(--accent));
+      box-shadow: 0 22px 46px -14px var(--card-hover-shadow, var(--accent-glow)), var(--card-highlight);
+    }
+
+    /* Monochrome Icon Box */
+    .icon-mono-box {
+      background: var(--icon-mono-bg);
+      color: var(--icon-mono-fg);
+      border: 1px solid var(--card-border);
+      transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Full-Background Monochrome Watermark */
+    .card-watermark {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      color: var(--watermark-color);
+      opacity: var(--watermark-opacity);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-watermark svg {
+      width: 210px;
+      height: 210px;
+      flex-shrink: 0;
+    }
+    .card-watermark.wm-left {
+      justify-content: flex-start;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0) 85%);
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0) 85%);
+    }
+    .card-watermark.wm-left svg {
+      margin-left: -24px;
+      transform: rotate(-8deg);
+    }
+    .card-watermark.wm-right {
+      justify-content: flex-end;
+      -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0) 85%);
+      mask-image: linear-gradient(270deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0) 85%);
+    }
+    .card-watermark.wm-right svg {
+      margin-right: -24px;
+      transform: rotate(8deg);
+    }
+    .social-card:hover .card-watermark {
+      opacity: calc(var(--watermark-opacity) + 0.04);
+      transform: scale(1.04) translateX(4px);
+    }
+    .social-card:hover .card-watermark.wm-right {
+      transform: scale(1.04) translateX(-4px);
+    }
+
+    .card-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.14),
+        transparent 70%
+      );
+      transition: opacity 0.25s ease;
+    }
+    .social-card:hover .card-sheen {
+      opacity: 1;
+    }
+
+    .btn-accent-gradient {
+      background: var(--accent-gradient);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px var(--accent-glow);
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+    .btn-accent-gradient:hover {
+      filter: brightness(1.08);
+    }
+
+    /* About Banner Photo with Bottom Fade-Out Gradient */
+    .about-banner-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      background: var(--accent-gradient);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 100%);
+    }
+    .about-banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: blur(6px) saturate(1.1);
+      transform: scale(1.08);
+      display: block;
+    }
+    .about-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: block;
+    }
+
+    /* Views Switcher */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Velocity Motion Blur Container */
+    #cards-container {
+      will-change: transform, filter;
+      transform-origin: center center;
+    }
+
+    /* Word Reveal Helpers */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      margin-right: 0.25em;
+    }
+    .word-item {
+      display: inline-block;
+    }
+
+    /* Compact Sliding Pill Toggle Switch Navigation */
+    .liquid-glass-bar {
+      position: relative;
+      background: var(--dock-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--dock-border);
+      box-shadow: var(--dock-shadow);
+    }
+
+    #liquid-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      bottom: 6px;
+      width: calc((100% - 12px) / 3);
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #1E1B26 0%, #0E0D12 100%);
+      box-shadow:
+        0 8px 20px -6px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.10) inset,
+        0 0 18px -4px var(--accent-glow);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glass-nav-btn svg {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, filter 0.25s ease;
+      opacity: 0.55;
+    }
+
+    .glass-nav-btn[aria-selected="true"] svg {
+      opacity: 1;
+      transform: scale(1.16);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    }
+
+    .glass-nav-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      border-radius: 9999px;
+      background: var(--switch-off);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+    .toggle-switch.on {
+      background: var(--accent-gradient);
+      border-color: transparent;
+    }
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(22px);
+    }
+
+    /* Micro-Interaction Particle Burst */
+    .fx-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 9999px;
+      will-change: transform, opacity;
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #toast-banner.visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-grid font-sans antialiased">
+
+  <!-- =========================================================================
+       PRELOADER 6 DETIK SINEMATIK BLUR-IN ("Kyymc's") + ANIMATED GRADIENT
+       ========================================================================= -->
+  <div id="kyymc-preloader" role="status" aria-live="polite" aria-label="Memuat Kyymc's Lab">
+    <div class="preloader-title" aria-label="Kyymc's">Kyymc's</div>
+    <div class="preloader-progress" aria-hidden="true">
+      <div class="preloader-progress-bar"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        var preloaderEl = document.getElementById("kyymc-preloader");
+        function triggerHeroLetterWave() {
+          try {
+            var heroTitle = document.getElementById("hero-title");
+            if (!heroTitle) return;
+            if (!heroTitle.dataset.lwSplit) {
+              var rawText = (heroTitle.textContent || "").trim();
+              var words = rawText.split(/\s+/);
+              var charIndex = 0;
+              heroTitle.innerHTML = words
+                .map(function (word) {
+                  var charsHtml = Array.from(word)
+                    .map(function (ch) {
+                      var delay = charIndex * 42;
+                      charIndex += 1;
+                      return '<span class="lw-char" style="--delay:' + delay + 'ms">' + ch + '</span>';
+                    })
+                    .join("");
+                  return '<span class="lw-word">' + charsHtml + '</span>';
+                })
+                .join(" ");
+              heroTitle.dataset.lwSplit = "1";
+            }
+            heroTitle.classList.add("play-wave");
+          } catch (_) {}
+        }
+
+        document.body.style.overflow = "hidden";
+
+        setTimeout(function () {
+          try {
+            if (preloaderEl) {
+              preloaderEl.classList.add("fade-out");
+              preloaderEl.style.pointerEvents = "none";
+            }
+            document.body.style.overflow = "";
+            triggerHeroLetterWave();
+          } catch (_) {}
+        }, 6000);
+
+        setTimeout(function () {
+          try {
+            if (preloaderEl) {
+              preloaderEl.style.display = "none";
+              preloaderEl.style.pointerEvents = "none";
+              preloaderEl.style.visibility = "hidden";
+            }
+            document.body.style.overflow = "";
+            triggerHeroLetterWave();
+          } catch (_) {}
+        }, 6800);
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Separate Theme / Orientation Blur Overlay (Always pointer-events: none) -->
+  <div id="theme-blur-overlay" aria-hidden="true"></div>
+
+  <!-- Ambient Radial Glow -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div
+      class="ambient-orb fixed -top-24 left-1/2 h-[360px] w-[360px] rounded-full opacity-35 blur-[110px]"
+      style="background: var(--accent-gradient);"
+    ></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="flex items-center gap-2 rounded-full border border-white/15 bg-zinc-900/95 px-4 py-2 text-xs font-semibold text-white shadow-2xl backdrop-blur-md"
+  >
+    <span class="h-2 w-2 rounded-full" style="background: var(--accent-gradient);"></span>
+    <span id="toast-text">Tautan disalin</span>
+  </div>
+
+  <!-- Viewport Rotator Wrapper (Diputar 90° saat Mode Tidur 90° aktif) -->
+  <div id="viewport-rotator" class="bg-grid">
+    <!-- Centered Vertical Container -->
+  <div class="flex min-h-screen w-full items-start justify-center px-3 py-5 sm:px-6 sm:py-8">
+    <main id="app-frame" class="relative w-full max-w-[440px] rounded-[2rem] px-4 pt-4 pb-6 sm:px-5 sm:pt-5">
+
+      <!-- =====================================================================
+           HEADER (Full Width Theme Toggle Button — Icon Only)
+           ===================================================================== -->
+      <header class="mb-6">
+        <button
+          id="header-theme-btn"
+          type="button"
+          title="Ganti Mode Terang / Gelap"
+          aria-label="Ganti Mode Terang atau Gelap"
+          class="pill-surface flex h-12 w-full items-center justify-center rounded-2xl text-t-primary shadow-sm transition hover:scale-[1.01] active:scale-[0.98]"
+        >
+          <svg id="sun-icon" class="hidden h-5 w-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="moon-icon" class="h-5 w-5 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+      </header>
+
+        <!-- =====================================================================
+             TAB 1: HOME (4 Social Media Cards with Monochrome Watermark Fade)
+             ===================================================================== -->
+        <div id="panel-home" class="view-panel active">
+          <section class="mb-7 px-1">
+            <div class="pill-surface t-badge mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono font-bold uppercase tracking-widest text-t-secondary">
+              <span class="h-1.5 w-1.5 rounded-full" style="background: var(--accent-gradient);"></span>
+              <span>Kyymc Linktree</span>
+            </div>
+            <h2 id="hero-title" class="t-heading font-display font-extrabold leading-[1.08] tracking-tight text-t-primary">
+              Semua Platform KYYMC
+            </h2>
+            <p class="t-body mt-2.5 leading-relaxed text-t-secondary">
+              Akses seluruh Media Official <strong class="font-semibold text-t-primary">Kyymc</strong>.
+            </p>
+          </section>
+
+          <section id="cards-container" class="flex flex-col gap-6"></section>
+        </div>
+
+        <!-- =====================================================================
+             TAB 2: ABOUT (Kyymc — Minecraft Bedrock Creator Bio)
+             ===================================================================== -->
+        <div id="panel-about" class="view-panel pb-8">
+          <div class="social-card overflow-hidden rounded-3xl p-6 sm:p-7">
+            <div class="about-banner-wrap" aria-hidden="true">
+              <img
+                src="https://i.ibb.co.com/1YCxVLLf/20261217-124808.png"
+                alt="Banner Kyymc"
+                class="about-banner-img"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="card-sheen"></div>
+            <div class="relative z-10 flex flex-col items-center text-center">
+              <div
+                class="relative mb-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl font-display text-3xl font-extrabold text-white shadow-xl ring-2 ring-white/25"
+                style="background: var(--accent-gradient); box-shadow: 0 16px 32px -10px var(--accent-glow);"
+              >
+                <img
+                  src="https://i.ibb.co.com/1YCxVLLf/20261217-124808.png"
+                  alt="Foto Profil Kyymc"
+                  class="about-avatar-img relative z-10 h-full w-full object-cover"
+                  onerror="this.style.display='none'"
+                />
+                <span class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">K</span>
+              </div>
+
+              <h2 class="t-about-h2 font-display font-extrabold tracking-tight text-t-primary">
+                Kyymc
+              </h2>
+
+              <div class="pill-surface t-badge mt-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono font-bold uppercase tracking-widest text-t-secondary">
+                <span class="h-1.5 w-1.5 rounded-full" style="background: var(--accent-gradient);"></span>
+                <span>Minecraft Bedrock Creator</span>
+              </div>
+
+              <div class="mt-5 flex flex-col gap-3.5 text-left">
+                <p class="t-bio leading-relaxed text-t-secondary">
+                  Saya adalah seorang konten kreator Minecraft Bedrock yang dikenal dengan nama Kyymc. Saya membuat konten berdasarkan ide, pemikiran, dan konsep yang saya kembangkan sendiri.
+                </p>
+                <p class="t-bio leading-relaxed text-t-secondary">
+                  Dalam berkarya, saya lebih suka mengeksplorasi kreativitas dan menciptakan sesuatu dengan gaya saya sendiri. Saya tidak selalu mengikuti apa yang sedang tren, karena saya ingin setiap konten yang saya buat memiliki karakter dan ciri khas tersendiri.
+                </p>
+                <p class="t-bio leading-relaxed text-t-secondary">
+                  Bagi saya, menjadi kreator adalah tentang kebebasan berekspresi, mencoba hal baru, dan terus mengembangkan kemampuan dalam menciptakan karya.
+                </p>
+              </div>
+
+              <div
+                class="pill-surface t-tagline mt-5 w-full rounded-2xl px-4 py-3 text-center font-mono font-bold leading-relaxed text-t-primary"
+                style="border-color: var(--accent);"
+              >
+                This is Kyymc. Creating with my own ideas, my own concepts, and my own identity.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             TAB 3: SETTING (16 Accent Gradients, Orientasi Rotate 90°, Text Size & Defaults)
+             ===================================================================== -->
+        <div id="panel-settings" class="view-panel pb-8">
+          <section class="mb-5 px-1">
+            <div class="pill-surface t-badge mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono font-bold uppercase tracking-widest text-t-secondary">
+              <span>Preferensi</span>
+            </div>
+            <h2 class="t-heading font-display font-extrabold leading-[1.1] tracking-tight text-t-primary">
+              Pengaturan
+            </h2>
+            <p class="t-body mt-2 leading-relaxed text-t-secondary">
+              Sesuaikan tampilan, warna aksen, dan kenyamanan scroll. Perubahan tersimpan otomatis.
+            </p>
+          </section>
+
+          <div class="social-card flex flex-col overflow-hidden rounded-2xl p-2">
+            <!-- 1. Mode Gelap -->
+            <div class="flex items-center justify-between gap-4 border-b p-3.5 border-t-divider">
+              <div class="min-w-0">
+                <p class="t-set-title font-semibold text-t-primary">Mode Gelap</p>
+                <p class="t-set-sub text-t-muted">Ganti tema latar gelap atau terang</p>
+              </div>
+              <button type="button" id="set-dark-toggle" class="toggle-switch shrink-0" aria-label="Toggle Mode Gelap">
+                <span class="toggle-knob"></span>
+              </button>
+            </div>
+
+            <!-- 2. Warna Aksen (16 Pilihan Gradien) -->
+            <div class="flex flex-col gap-3 border-b p-3.5 border-t-divider">
+              <div class="min-w-0">
+                <p class="t-set-title font-semibold text-t-primary">Warna Aksen</p>
+                <p class="t-set-sub text-t-muted">Pilih gradien warna utama</p>
+              </div>
+              <div class="grid grid-cols-4 gap-2.5 sm:grid-cols-8">
+                <button type="button" data-accent="crimson" title="Crimson Red" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#FF3B30] via-[#E11D48] to-[#FF6B4A] transition"></button>
+                <button type="button" data-accent="cyan" title="Sky Cyan" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#38BDF8] via-[#0284C7] to-[#06B6D4] transition"></button>
+                <button type="button" data-accent="violet" title="Soft Violet" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#A78BFA] via-[#7C3AED] to-[#6366F1] transition"></button>
+                <button type="button" data-accent="emerald" title="Mint Emerald" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#34D399] via-[#059669] to-[#10B981] transition"></button>
+                <button type="button" data-accent="amber" title="Sunset Amber" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#FBBF24] via-[#EA580C] to-[#F97316] transition"></button>
+                <button type="button" data-accent="cobalt" title="Electric Cobalt" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#60A5FA] via-[#1D4ED8] to-[#3B82F6] transition"></button>
+                <button type="button" data-accent="rose" title="Rose Magenta" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#F472B6] via-[#DB2777] to-[#E11D48] transition"></button>
+                <button type="button" data-accent="lime" title="Lime Teal" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#A3E635] via-[#0D9488] to-[#14B8A6] transition"></button>
+                <button type="button" data-accent="gold" title="Royal Gold" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#FDE047] via-[#CA8A04] to-[#F59E0B] transition"></button>
+                <button type="button" data-accent="coral" title="Warm Coral" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#FDA4AF] via-[#F43F5E] to-[#FB923C] transition"></button>
+                <button type="button" data-accent="aqua" title="Ocean Aqua" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#5EEAD4] via-[#0D9488] to-[#22D3EE] transition"></button>
+                <button type="button" data-accent="indigo" title="Deep Indigo" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#818CF8] via-[#4338CA] to-[#6366F1] transition"></button>
+                <button type="button" data-accent="magenta" title="Neon Magenta" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#E879F9] via-[#A21CAF] to-[#EC4899] transition"></button>
+                <button type="button" data-accent="peach" title="Peach Blaze" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#FED7AA] via-[#EA580C] to-[#FB7185] transition"></button>
+                <button type="button" data-accent="mint" title="Fresh Mint" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#86EFAC] via-[#16A34A] to-[#2DD4BF] transition"></button>
+                <button type="button" data-accent="slate" title="Steel Slate" class="accent-swatch h-8 w-8 rounded-full bg-gradient-to-tr from-[#94A3B8] via-[#475569] to-[#38BDF8] transition"></button>
+              </div>
+            </div>
+
+            <!-- 4. Scroll Motion Blur -->
+            <div class="flex items-center justify-between gap-4 border-b p-3.5 border-t-divider">
+              <div class="min-w-0">
+                <p class="t-set-title font-semibold text-t-primary">Scroll Motion Blur</p>
+                <p class="t-set-sub text-t-muted">Blur halus hanya saat scroll kencang</p>
+              </div>
+              <button type="button" id="set-blur-toggle" class="toggle-switch on shrink-0" aria-label="Toggle Scroll Motion Blur">
+                <span class="toggle-knob"></span>
+              </button>
+            </div>
+
+            <!-- 5. Kecepatan Scroll -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b p-3.5 border-t-divider">
+              <div class="min-w-0">
+                <p class="t-set-title font-semibold text-t-primary">Kecepatan Scroll</p>
+                <p class="t-set-sub text-t-muted">Responsivitas Lenis smooth scroll</p>
+              </div>
+              <div class="flex shrink-0 rounded-xl bg-slate-500/10 p-1">
+                <button type="button" data-speed="normal" class="speed-opt t-btn rounded-lg px-2.5 py-1 font-mono font-bold uppercase transition">NORMAL</button>
+                <button type="button" data-speed="fast" class="speed-opt t-btn rounded-lg px-2.5 py-1 font-mono font-bold uppercase transition">CEPAT</button>
+              </div>
+            </div>
+
+            <!-- 6. Ukuran Teks -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b p-3.5 border-t-divider">
+              <div class="min-w-0">
+                <p class="t-set-title font-semibold text-t-primary">Ukuran Teks</p>
+                <p class="t-set-sub text-t-muted">Atur skala keterbacaan teks</p>
+              </div>
+              <div class="flex shrink-0 rounded-xl bg-slate-500/10 p-1">
+                <button type="button" data-fontsize="normal" class="fontsize-opt t-btn rounded-lg px-2.5 py-1 font-mono font-bold uppercase transition">STANDAR</button>
+                <button type="button" data-fontsize="large" class="fontsize-opt t-btn rounded-lg px-2.5 py-1 font-mono font-bold uppercase transition">BESAR</button>
+              </div>
+            </div>
+
+            <!-- 7. Kerapatan Kartu -->
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5">
+              <div class="min-w-0">
+                <p class="t-set-title font-semibold text-t-primary">Kerapatan Kartu</p>
+                <p class="t-set-sub text-t-muted">Atur jarak &amp; padding kartu</p>
+              </div>
+              <div class="flex shrink-0 rounded-xl bg-slate-500/10 p-1">
+                <button type="button" data-density="comfortable" class="density-opt t-btn rounded-lg px-2.5 py-1 font-mono font-bold uppercase transition">NYAMAN</button>
+                <button type="button" data-density="compact" class="density-opt t-btn rounded-lg px-2.5 py-1 font-mono font-bold uppercase transition">RINGKAS</button>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="reset-defaults-btn"
+            class="pill-surface t-btn mt-4 flex w-full items-center justify-center rounded-2xl py-3 font-mono font-bold uppercase tracking-wider text-rose-500 transition hover:border-rose-500/50 active:scale-[0.98]"
+          >
+            Reset Pengaturan ke Default
+          </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mb-24 border-t px-1 pt-5 pb-4 text-center border-t-divider">
+          <p class="t-badge font-mono uppercase tracking-widest text-t-muted">
+            &copy; <span id="year-label"></span> Kyymc's Lab &mdash; All Rights Reserved
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =========================================================================
+         COMPACT SLIDING PILL TOGGLE SWITCH NAVIGATION (Home, About, Setting)
+         ========================================================================= -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-5 left-1/2 z-40 w-[calc(100%-3rem)] max-w-[272px] -translate-x-1/2">
+      <div id="nav-toggle-track" role="tablist" aria-label="Menu halaman" class="liquid-glass-bar grid grid-cols-3 items-center rounded-full p-1.5">
+        <div id="liquid-pill" aria-hidden="true"></div>
+
+        <!-- 1. Home -->
+        <button type="button" role="tab" aria-selected="true" aria-label="Home" title="Home" data-view="home" data-index="0" class="glass-nav-btn relative z-10 flex h-12 items-center justify-center rounded-full text-white transition-colors">
+          <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+        </button>
+
+        <!-- 2. About -->
+        <button type="button" role="tab" aria-selected="false" aria-label="About" title="About" data-view="about" data-index="1" class="glass-nav-btn relative z-10 flex h-12 items-center justify-center rounded-full text-t-secondary transition-colors">
+          <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0" />
+          </svg>
+        </button>
+
+        <!-- 3. Setting -->
+        <button type="button" role="tab" aria-selected="false" aria-label="Setting" title="Setting" data-view="settings" data-index="2" class="glass-nav-btn relative z-10 flex h-12 items-center justify-center rounded-full text-t-secondary transition-colors">
+          <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================================
+       EXTERNAL LIBRARIES (Lenis, GSAP + ScrollTrigger, Motion)
+       ========================================================================= -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js"></script>
+
+  <!-- =========================================================================
+       BLOK 1: RENDER KARTU SOSIAL MEDIA PALING AWAL (Terpisah & Aman try/catch)
+       ========================================================================= -->
+  <script>
+    (function () {
+      try {
+        var SOCIAL_LINKS = [
+          {
+            id: "card-tiktok",
+            platform: "TikTok",
+            handle: "@kyymc_",
+            url: "https://www.tiktok.com/@kyymc_",
+            ctaText: "Buka TikTok",
+            titleBelow: "Konten Singkat",
+            accentBarWidth: "w-14",
+            iconSvg: '<svg viewBox="0 0 24 24" class="h-6 w-6 fill-current"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>'
+          },
+          {
+            id: "card-instagram",
+            platform: "Instagram",
+            handle: "@luckwaas",
+            url: "https://www.instagram.com/luckwaas?hvrq=MTg0eHl1eXlqZjI2cw==",
+            ctaText: "Buka Instagram",
+            titleBelow: "Story Dan Galeri",
+            accentBarWidth: "w-20",
+            iconSvg: '<svg viewBox="0 0 24 24" class="h-6 w-6 fill-current"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2zm-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>'
+          },
+          {
+            id: "card-whatsapp",
+            platform: "WhatsApp Channel",
+            handle: "Kyymc Story",
+            url: "https://whatsapp.com/channel/0029VbELLLYHFxOucRBrPd0P",
+            ctaText: "Ikuti Channel",
+            titleBelow: "Sharing Dan Percakapan",
+            accentBarWidth: "w-16",
+            iconSvg: '<svg viewBox="0 0 24 24" class="h-6 w-6 fill-current"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.461 3.479 1.336 4.996L2 22l5.188-1.363a9.927 9.927 0 004.843 1.242h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.172-2.922-7.055A9.914 9.914 0 0012.031 2zm5.828 14.141c-.242.68-1.406 1.297-1.938 1.375-.516.078-1.156.109-1.859-.109-.43-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.266-5.063-4.469-.141-.203-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375.188 0 .391.016.563.016.188 0 .422-.078.656.5.25.594.844 2.063.922 2.219.078.156.125.344.016.531-.094.203-.141.328-.297.5-.141.172-.313.391-.438.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.438 1.5.313.156.5.125.688-.078.188-.188.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.375.078.141.078.813-.156 1.494z"/></svg>'
+          },
+          {
+            id: "card-discord",
+            platform: "Discord Community",
+            handle: "Kyymc Komunitas",
+            url: "https://discord.gg/zcsUAafTS",
+            ctaText: "Gabung Discord",
+            titleBelow: "Ruang Diskusi",
+            accentBarWidth: "w-12",
+            iconSvg: '<svg viewBox="0 0 24 24" class="h-6 w-6 fill-current"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
+          }
+        ];
+
+        var container = document.getElementById("cards-container");
+        var yearEl = document.getElementById("year-label");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        if (container) {
+          container.innerHTML = SOCIAL_LINKS.map(function (item, idx) {
+            var wmSide = idx % 2 === 0 ? "wm-left" : "wm-right";
+            return (
+              '<article id="' + item.id + '">' +
+                '<div class="social-card group flex min-h-[172px] flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">' +
+                  '<div class="card-watermark ' + wmSide + '" aria-hidden="true">' + item.iconSvg + '</div>' +
+                  '<div class="card-sheen"></div>' +
+                  '<div class="relative z-10 flex items-center justify-between gap-4">' +
+                    '<div class="icon-mono-box flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl p-3 shadow-sm group-hover:scale-105">' +
+                      item.iconSvg +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="relative z-10 mt-5">' +
+                    '<div class="flex flex-wrap items-center gap-2">' +
+                      '<h3 class="t-card-h3 font-display font-extrabold tracking-tight text-t-primary">' + item.platform + '</h3>' +
+                      '<span class="pill-surface t-handle rounded-lg px-2 py-0.5 font-mono text-t-secondary">' + item.handle + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="relative z-10 mt-5 flex items-center gap-2.5">' +
+                    '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer" class="btn-accent-gradient t-btn inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-bold uppercase tracking-wider active:scale-95">' +
+                      '<span>' + item.ctaText + '</span>' +
+                      '<svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />' +
+                      '</svg>' +
+                    '</a>' +
+                    '<button type="button" data-url="' + item.url + '" data-name="' + item.platform + '" title="Salin Link ' + item.platform + '" class="copy-card-btn pill-surface t-btn flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-3.5 font-mono font-bold uppercase tracking-wider text-t-secondary transition hover:text-rose-500 active:scale-95">' +
+                      '<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">' +
+                        '<path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />' +
+                      '</svg>' +
+                      '<span>Salin</span>' +
+                    '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mt-3 px-1">' +
+                  '<p class="reveal-words t-below font-display font-bold tracking-tight text-t-primary">' + item.titleBelow + '</p>' +
+                  '<div class="mt-2 flex items-center gap-2">' +
+                    '<span class="h-1 ' + item.accentBarWidth + ' rounded-full bg-slate-500/20"></span>' +
+                    '<span class="h-1 w-10 rounded-full" style="background: var(--accent-gradient);"></span>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join("");
+        }
+      } catch (err) {
+        console.error("Card render error:", err);
+      }
+    })();
+  </script>
+
+  <!-- =========================================================================
+       BLOK 2: PREFERENSI, NAVIGASI, ANIMASI & INTERAKSI
+       ========================================================================= -->
+  <script>
+    (function () {
+      const DEFAULT_PREFS = {
+        theme: "light",
+        accent: "crimson",
+        motionBlur: true,
+        scrollSpeed: "normal",
+        fontSize: "large",
+        density: "comfortable"
+      };
+
+      function readPrefs() {
+        try {
+          const saved = localStorage.getItem("kyymc_lab_v1_prefs");
+          return saved ? Object.assign({}, DEFAULT_PREFS, JSON.parse(saved)) : Object.assign({}, DEFAULT_PREFS);
+        } catch (_) {
+          return Object.assign({}, DEFAULT_PREFS);
+        }
+      }
+
+      let prefs = readPrefs();
+      let lenis = null;
+
+      function writePrefs() {
+        try {
+          localStorage.setItem("kyymc_lab_v1_prefs", JSON.stringify(prefs));
+        } catch (_) {}
+      }
+
+      const rootHtml = document.documentElement;
+      const cardsContainer = document.getElementById("cards-container");
+      const sunIcon = document.getElementById("sun-icon");
+      const moonIcon = document.getElementById("moon-icon");
+      const setDarkToggle = document.getElementById("set-dark-toggle");
+      const setBlurToggle = document.getElementById("set-blur-toggle");
+      const themeBlurOverlay = document.getElementById("theme-blur-overlay");
+      let overlayTimerA = null;
+      let overlayTimerB = null;
+
+      function runWithBlurOverlay(callback) {
+        try {
+          clearTimeout(overlayTimerA);
+          clearTimeout(overlayTimerB);
+          if (themeBlurOverlay) themeBlurOverlay.classList.add("active");
+          overlayTimerA = setTimeout(callback, 180);
+          overlayTimerB = setTimeout(function () {
+            if (themeBlurOverlay) themeBlurOverlay.classList.remove("active");
+          }, 400);
+        } catch (_) {
+          callback();
+          if (themeBlurOverlay) themeBlurOverlay.classList.remove("active");
+        }
+      }
+
+      const toastBanner = document.getElementById("toast-banner");
+      const toastText = document.getElementById("toast-text");
+      let toastTimer = null;
+
+      function notify(msg) {
+        if (!toastBanner || !toastText) return;
+        toastText.textContent = msg;
+        toastBanner.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBanner.classList.remove("visible");
+        }, 2200);
+      }
+
+      function copyToClipboard(text, label) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          notify(label + " berhasil disalin");
+        } catch (_) {
+          notify("Gagal menyalin tautan");
+        }
+        document.body.removeChild(area);
+      }
+
+      document.querySelectorAll(".copy-card-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          copyToClipboard(btn.dataset.url, "Tautan " + btn.dataset.name);
+        });
+      });
+
+      function applyTheme(mode) {
+        prefs.theme = mode === "dark" ? "dark" : "light";
+        const isDark = prefs.theme === "dark";
+        rootHtml.classList.toggle("dark", isDark);
+        if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+        if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+        if (setDarkToggle) setDarkToggle.classList.toggle("on", isDark);
+        writePrefs();
+      }
+
+      function applyPreferences() {
+        applyTheme(prefs.theme);
+        rootHtml.dataset.accent = prefs.accent;
+        rootHtml.dataset.fontSize = prefs.fontSize;
+        rootHtml.dataset.density = prefs.density;
+
+        if (setBlurToggle) setBlurToggle.classList.toggle("on", Boolean(prefs.motionBlur));
+
+        document.querySelectorAll(".speed-opt").forEach(function (btn) {
+          const selected = btn.dataset.speed === prefs.scrollSpeed;
+          btn.style.background = selected ? "var(--accent-gradient)" : "transparent";
+          btn.style.color = selected ? "#FFFFFF" : "var(--text-secondary)";
+        });
+
+        document.querySelectorAll(".fontsize-opt").forEach(function (btn) {
+          const selected = btn.dataset.fontsize === prefs.fontSize;
+          btn.style.background = selected ? "var(--accent-gradient)" : "transparent";
+          btn.style.color = selected ? "#FFFFFF" : "var(--text-secondary)";
+        });
+
+        document.querySelectorAll(".density-opt").forEach(function (btn) {
+          const selected = btn.dataset.density === prefs.density;
+          btn.style.background = selected ? "var(--accent-gradient)" : "transparent";
+          btn.style.color = selected ? "#FFFFFF" : "var(--text-secondary)";
+        });
+
+        document.querySelectorAll(".accent-swatch").forEach(function (swatch) {
+          const selected = swatch.dataset.accent === prefs.accent;
+          swatch.style.transform = selected ? "scale(1.14)" : "scale(1)";
+          swatch.style.opacity = selected ? "1" : "0.65";
+          swatch.style.boxShadow = selected ? "0 0 0 2px var(--text-primary)" : "none";
+        });
+
+        if (lenis && lenis.options) {
+          lenis.options.duration = prefs.scrollSpeed === "fast" ? 0.65 : 1.15;
+        }
+      }
+
+      applyPreferences();
+
+      const headerThemeBtn = document.getElementById("header-theme-btn");
+      if (headerThemeBtn) {
+        headerThemeBtn.addEventListener("click", function () {
+          runWithBlurOverlay(function () {
+            applyTheme(rootHtml.classList.contains("dark") ? "light" : "dark");
+          });
+        });
+      }
+
+      if (setDarkToggle) {
+        setDarkToggle.addEventListener("click", function () {
+          runWithBlurOverlay(function () {
+            applyTheme(rootHtml.classList.contains("dark") ? "light" : "dark");
+          });
+        });
+      }
+
+      /* Fast-Scroll Motion Blur + Lenis + GSAP + Motion */
+      let targetBlurPx = 0;
+      let currentBlurPx = 0;
+      let targetSkewDeg = 0;
+      let currentSkewDeg = 0;
+      let lastScrollY = window.scrollY || window.pageYOffset || 0;
+      let lastScrollTime = performance.now();
+      const FAST_SCROLL_THRESHOLD = 1.15;
+
+      function updateBlurFromVelocity(velPxPerMs) {
+        if (!prefs.motionBlur) {
+          targetBlurPx = 0;
+          targetSkewDeg = 0;
+          return;
+        }
+        const speed = Math.abs(velPxPerMs);
+        if (speed > FAST_SCROLL_THRESHOLD) {
+          const extra = speed - FAST_SCROLL_THRESHOLD;
+          targetBlurPx = Math.min(extra * 1.15, 4.5);
+          targetSkewDeg = Math.max(Math.min(velPxPerMs * 0.55, 2.0), -2.0);
+        } else {
+          targetBlurPx = 0;
+          targetSkewDeg = 0;
+        }
+      }
+
+      function clearBlurNow() {
+        targetBlurPx = 0;
+        currentBlurPx = 0;
+        targetSkewDeg = 0;
+        currentSkewDeg = 0;
+        lastScrollY = window.scrollY || window.pageYOffset || 0;
+        lastScrollTime = performance.now();
+        if (cardsContainer) {
+          cardsContainer.style.filter = "none";
+          cardsContainer.style.transform = "none";
+        }
+      }
+
+      function tickBlur() {
+        currentBlurPx += (targetBlurPx - currentBlurPx) * 0.24;
+        currentSkewDeg += (targetSkewDeg - currentSkewDeg) * 0.24;
+        targetBlurPx *= 0.80;
+        targetSkewDeg *= 0.80;
+
+        if (cardsContainer) {
+          if (!prefs.motionBlur || (Math.abs(currentBlurPx) < 0.04 && Math.abs(currentSkewDeg) < 0.04)) {
+            cardsContainer.style.filter = "none";
+            cardsContainer.style.transform = "none";
+          } else {
+            cardsContainer.style.filter = "blur(" + currentBlurPx.toFixed(2) + "px)";
+            cardsContainer.style.transform = "skewY(" + currentSkewDeg.toFixed(2) + "deg)";
+          }
+        }
+        requestAnimationFrame(tickBlur);
+      }
+      requestAnimationFrame(tickBlur);
+
+      window.addEventListener("scroll", function () {
+        try {
+          if (typeof window.ScrollTrigger !== "undefined") window.ScrollTrigger.update();
+        } catch (_) {}
+        const now = performance.now();
+        const y = window.scrollY || window.pageYOffset || 0;
+        const dt = Math.max(now - lastScrollTime, 8);
+        const velPxPerMs = (y - lastScrollY) / dt;
+        lastScrollY = y;
+        lastScrollTime = now;
+        if (!lenis || typeof lenis.velocity !== "number") {
+          updateBlurFromVelocity(velPxPerMs);
+        }
+      }, { passive: true });
+
+      try {
+        if (typeof window.Lenis === "function") {
+          lenis = new window.Lenis({
+            duration: prefs.scrollSpeed === "fast" ? 0.65 : 1.15,
+            easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+            smoothWheel: true,
+            touchMultiplier: 1.4
+          });
+          lenis.on("scroll", function (e) {
+            try {
+              if (typeof window.ScrollTrigger !== "undefined") window.ScrollTrigger.update();
+            } catch (_) {}
+            const rawVel = typeof e.velocity === "number" ? e.velocity : 0;
+            updateBlurFromVelocity(rawVel / 16.67);
+          });
+          function rafLoop(time) {
+            if (lenis) lenis.raf(time);
+            requestAnimationFrame(rafLoop);
+          }
+          requestAnimationFrame(rafLoop);
+        }
+      } catch (_) {}
+
+      try {
+        if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
+          window.gsap.registerPlugin(window.ScrollTrigger);
+          document.querySelectorAll(".reveal-words").forEach(function (heading) {
+            const raw = (heading.textContent || "").trim();
+            if (!raw) return;
+            const words = raw.split(/\s+/);
+            heading.innerHTML = words.map(function (w) {
+              return '<span class="word-mask"><span class="word-item">' + w + '</span></span>';
+            }).join("");
+            window.gsap.from(heading.querySelectorAll(".word-item"), {
+              y: "105%",
+              opacity: 0,
+              duration: 0.65,
+              ease: "power3.out",
+              stagger: 0.05,
+              scrollTrigger: { trigger: heading, start: "top 92%", once: true }
+            });
+          });
+        }
+      } catch (_) {}
+
+      const motionAnim =
+        typeof window.Motion !== "undefined" && typeof window.Motion.animate === "function"
+          ? window.Motion.animate
+          : null;
+
+      document.querySelectorAll(".social-card").forEach(function (card) {
+        card.addEventListener("pointermove", function (e) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+        });
+        card.addEventListener("pointerenter", function () {
+          try {
+            if (motionAnim) motionAnim(card, { y: -4, scale: 1.01 }, { duration: 0.25 });
+            else card.style.transform = "translateY(-4px) scale(1.01)";
+          } catch (_) {}
+        });
+        card.addEventListener("pointerleave", function () {
+          try {
+            if (motionAnim) motionAnim(card, { y: 0, scale: 1 }, { duration: 0.28 });
+            else card.style.transform = "translateY(0) scale(1)";
+          } catch (_) {}
+        });
+      });
+
+      /* Sliding Pill Toggle 3-Tab Navigation */
+      const navToggleTrack = document.getElementById("nav-toggle-track");
+      const navButtons = document.querySelectorAll(".glass-nav-btn");
+      const navStops = Array.from(navButtons);
+      const navViews = ["home", "about", "settings"];
+      let currentViewIndex = 0;
+      const liquidPill = document.getElementById("liquid-pill");
+      const panels = {
+        home: document.getElementById("panel-home"),
+        about: document.getElementById("panel-about"),
+        settings: document.getElementById("panel-settings")
+      };
+
+      function activateView(viewKey, idx) {
+        currentViewIndex = idx;
+        Object.keys(panels).forEach(function (key) {
+          if (panels[key]) panels[key].classList.toggle("active", key === viewKey);
+        });
+        if (liquidPill) liquidPill.style.transform = "translateX(" + (idx * 100) + "%)";
+        navButtons.forEach(function (btn, i) {
+          const active = i === idx;
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("text-t-secondary", !active);
+        });
+        clearBlurNow();
+
+        if (lenis && typeof lenis.scrollTo === "function") {
+          lenis.scrollTo(0, { immediate: true });
+        } else {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        setTimeout(function () {
+          try {
+            if (typeof window.ScrollTrigger !== "undefined") window.ScrollTrigger.refresh();
+          } catch (_) {}
+        }, 100);
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activateView(btn.dataset.view, parseInt(btn.dataset.index || "0", 10));
+        });
+      });
+
+      if (navToggleTrack) {
+        navToggleTrack.addEventListener("keydown", function (e) {
+          const i = currentViewIndex;
+          let next = {
+            ArrowRight: i + 1,
+            ArrowDown: i + 1,
+            ArrowLeft: i - 1,
+            ArrowUp: i - 1,
+            Home: 0,
+            End: navViews.length - 1
+          }[e.key];
+          if (next === undefined) return;
+          e.preventDefault();
+          next = (next + navViews.length) % navViews.length;
+          activateView(navViews[next], next);
+          if (navStops[next]) navStops[next].focus();
+        });
+      }
+
+      /* Settings Handlers */
+      if (setBlurToggle) {
+        setBlurToggle.addEventListener("click", function () {
+          prefs.motionBlur = !prefs.motionBlur;
+          applyPreferences();
+          writePrefs();
+          clearBlurNow();
+          notify(prefs.motionBlur ? "Scroll motion blur aktif" : "Scroll motion blur dimatikan");
+        });
+      }
+
+      document.querySelectorAll(".accent-swatch").forEach(function (swatch) {
+        swatch.addEventListener("click", function () {
+          prefs.accent = swatch.dataset.accent;
+          applyPreferences();
+          writePrefs();
+        });
+      });
+
+      document.querySelectorAll(".speed-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          prefs.scrollSpeed = btn.dataset.speed;
+          applyPreferences();
+          writePrefs();
+          notify(prefs.scrollSpeed === "fast" ? "Scroll: Cepat" : "Scroll: Normal");
+        });
+      });
+
+      document.querySelectorAll(".fontsize-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          prefs.fontSize = btn.dataset.fontsize;
+          applyPreferences();
+          writePrefs();
+        });
+      });
+
+      document.querySelectorAll(".density-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          prefs.density = btn.dataset.density;
+          applyPreferences();
+          writePrefs();
+        });
+      });
+
+      const resetBtn = document.getElementById("reset-defaults-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          prefs = Object.assign({}, DEFAULT_PREFS);
+          applyPreferences();
+          writePrefs();
+          clearBlurNow();
+          notify("Pengaturan dikembalikan ke default");
+        });
+      }
+
+      /* Web Audio API Sound & Particle Burst */
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playUISound(type) {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === "toggle") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else if (type === "copy") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.setValueAtTime(920, now + 0.05);
+            gain.gain.setValueAtTime(0.055, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.05);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.06);
+          }
+        } catch (_) {}
+      }
+
+      function spawnParticles(x, y, count) {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const colors = [
+          rootStyle.getPropertyValue("--accent-1").trim() || "#FF3B30",
+          rootStyle.getPropertyValue("--accent-2").trim() || "#E11D48",
+          rootStyle.getPropertyValue("--accent-3").trim() || "#FF6B4A",
+          "#FFFFFF",
+          "#FBBF24"
+        ];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "fx-particle";
+          const size = Math.random() * 5 + 3;
+          el.style.width = size + "px";
+          el.style.height = size + "px";
+          el.style.left = x + "px";
+          el.style.top = y + "px";
+          el.style.background = colors[Math.floor(Math.random() * colors.length)];
+          el.style.opacity = "1";
+          document.body.appendChild(el);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+          const dist = 26 + Math.random() * 38;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist;
+          const dur = 380 + Math.random() * 200;
+
+          const anim = el.animate(
+            [
+              { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+              { transform: "translate(calc(-50% + " + tx + "px), calc(-50% + " + ty + "px)) scale(0)", opacity: 0 }
+            ],
+            { duration: dur, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+          );
+          anim.onfinish = function () { el.remove(); };
+        }
+      }
+
+      document.addEventListener("pointerdown", function (e) {
+        const interactive = e.target.closest("button, a, .social-card");
+        if (!interactive) return;
+        spawnParticles(e.clientX, e.clientY, interactive.matches("button, a") ? 10 : 6);
+        if (interactive.matches(".copy-card-btn")) playUISound("copy");
+        else if (interactive.matches("#header-theme-btn, .toggle-switch")) playUISound("toggle");
+        else playUISound("tap");
+      });
+    })();
+  </script>
+</body>
+</html>
